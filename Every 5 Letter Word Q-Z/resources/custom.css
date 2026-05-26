@@ -1,0 +1,110 @@
+:root {
+  color-scheme: light;
+  --sheet-bg: #f6f8fb;
+  --sheet-surface: #ffffff;
+  --sheet-ink: #18212f;
+  --sheet-muted: #657083;
+  --sheet-line: #dce3ed;
+  --sheet-header: #eef4ff;
+  --sheet-header-ink: #1d4ed8;
+  --sheet-row: #f4f7fb;
+  --sheet-hover: #fff7df;
+  --sheet-selected: #11845b;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--sheet-bg);
+}
+
+body {
+  color: var(--sheet-ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.grid-container {
+  height: 100vh;
+  width: 100vw;
+  overflow: auto;
+  padding: 12px;
+  background: var(--sheet-bg);
+}
+
+.ritz .waffle {
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--sheet-surface);
+  border: 1px solid var(--sheet-line);
+  box-shadow: 0 16px 45px rgba(24, 33, 47, 0.1);
+}
+
+.ritz .waffle th,
+.ritz .waffle td {
+  border-right: 1px solid var(--sheet-line);
+  border-bottom: 1px solid var(--sheet-line);
+}
+
+.ritz .waffle .column-headers-background,
+.ritz .waffle .row-headers-background,
+.ritz .waffle .freezebar-origin-ltr {
+  position: sticky;
+  z-index: 2;
+  background: var(--sheet-header);
+  color: var(--sheet-header-ink);
+  font-weight: 700;
+}
+
+.ritz .waffle .column-headers-background {
+  top: 0;
+  height: 34px;
+}
+
+.ritz .waffle .row-headers-background,
+.ritz .waffle .freezebar-origin-ltr {
+  left: 0;
+}
+
+.ritz .waffle .freezebar-origin-ltr {
+  top: 0;
+  z-index: 3;
+}
+
+.ritz .waffle .s0 {
+  min-width: 86px;
+  padding: 7px 10px;
+  color: var(--sheet-ink);
+  background: var(--sheet-surface);
+  font-family: "Arial", sans-serif;
+  font-size: 13px;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.ritz .waffle tr:nth-child(even) .s0 {
+  background: var(--sheet-row);
+}
+
+.ritz .waffle tr:hover .s0,
+.ritz .waffle .s0:hover {
+  background: var(--sheet-hover);
+}
+
+.veSelected {
+  border-color: var(--sheet-selected);
+  border-width: 2px;
+}
+
+@media (max-width: 720px) {
+  .grid-container {
+    padding: 8px;
+  }
+
+  .ritz .waffle .s0 {
+    min-width: 72px;
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+}
